@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Budget Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f3;
+            display: flex;
+            justify-content: center;
+            margin-top: 60px;
+        }
+        .container {
+            width: 400px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #666;
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+            border: 1px solid #666;
+        }
+        .result-box {
+            background: #e1ffe1;
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 7px;
+        }
+        .result-box p {
+            margin: 6px 0;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h2>Budget Calculator</h2>
+
+    <input type="number" id="amount" placeholder="Enter your total budget amount">
+
+    <input type="number" id="rent" placeholder="Room Rent (%)">
+    <input type="number" id="accessories" placeholder="Accessories (%)">
+    <input type="number" id="emergency" placeholder="Emergency (%)">
+    <input type="number" id="saving" placeholder="Saving (%)">
+
+    <button id="calculate">Evaluate My Money</button>
+
+    <div class="result-box">
+        <p>Room Rent Amount: ₹ <span id="rent_amt">0</span></p>
+        <p>Accessories Amount: ₹ <span id="acc_amt">0</span></p>
+        <p>Emergency Amount: ₹ <span id="eme_amt">0</span></p>
+        <p>Saving Amount: ₹ <span id="sav_amt">0</span></p>
+    </div>
+</div>
+
+<!-- jQuery Library -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+    $("#calculate").click(function() {
+        let amount = parseFloat($("#amount").val());
+        let r = parseFloat($("#rent").val());
+        let a = parseFloat($("#accessories").val());
+        let e = parseFloat($("#emergency").val());
+        let s = parseFloat($("#saving").val());
+
+        // Check if values are valid
+        if (isNaN(amount) || isNaN(r) || isNaN(a) || isNaN(e) || isNaN(s)) {
+            alert("Please enter all values correctly.");
+            return;
+        }
+
+        // Check if percentage sum is 100
+        if ((r + a + e + s) !== 100) {
+            alert("The total percentage must be exactly 100%.");
+            return;
+        }
+
+        // Calculate amounts
+        $("#rent_amt").text((amount * r / 100).toFixed(2));
+        $("#acc_amt").text((amount * a / 100).toFixed(2));
+        $("#eme_amt").text((amount * e / 100).toFixed(2));
+        $("#sav_amt").text((amount * s / 100).toFixed(2));
+    });
+</script>
+
+</body>
+</html>
